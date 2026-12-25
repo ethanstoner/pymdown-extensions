@@ -55,6 +55,8 @@ icon: lucide/scroll-text
     did not end.
 -   **FIX**: Blocks: Fix issue where content could lose indentation when in a block that creates a list or list item, such
     as `/// html | ul`, or in multiple levels of lists. In some cases, this could also cause an infinite loop.
+-   **FIX**: InlineHilite: Keep line breaks in highlighted inline code that spans multiple lines. They were removed, which
+    joined the last word of a line with the first word of the next line.
 
 ## 14.0.1
 

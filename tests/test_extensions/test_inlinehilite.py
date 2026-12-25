@@ -127,6 +127,21 @@ class TestInlineHilite(util.MdCase):
             '<p>a <code class="inlinehilite">` b</code> c</p>'
         )
 
+    def test_multiple_lines(self):
+        """Test that line breaks in inline code are kept."""
+
+        self.check_markdown(
+            """
+            Text `#!python return
+            value` text.
+            """,
+            """
+            <p>Text <code class="inlinehilite"><span class="k">return</span>
+            <span class="n">value</span></code> text.</p>
+            """,
+            True
+        )
+
 
 class TestInlineHilitePlainText(util.MdCase):
     """Test inline highlight when not styling plain text."""

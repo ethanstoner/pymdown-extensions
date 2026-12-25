@@ -165,9 +165,9 @@ if pygments:
         def _wrap_code(self, source):
             """Return source, but do not wrap in inline <code> block."""
 
+            # Only strip the ends, the line breaks in between separate words.
             yield 0, ''
-            for i, t in source:
-                yield i, t.strip()
+            yield 1, ''.join(t for _, t in source).strip()
             yield 0, ''
 
     class BlockHtmlFormatter(HtmlFormatter):
