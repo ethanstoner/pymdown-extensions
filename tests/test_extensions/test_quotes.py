@@ -122,6 +122,46 @@ class TestQuotes(util.MdCase):
             True
         )
 
+    def test_callout_title_block_syntax(self):
+        """Test that block syntax in a title, such as a list, is treated as text."""
+
+        self.check_markdown(
+            """
+            > [!note] 1. Install *it*
+            > Content.
+
+            > [!note]- 1. Install *it*
+            > Content.
+
+            > [!note] - Item
+            > - Item
+
+            > [!note] [link]: definition
+            > Content.
+            """,
+            """
+            <div class="admonition note">
+            <p class="admonition-title">1. Install <em>it</em></p>
+            <p>Content.</p>
+            </div>
+            <details class="note">
+            <summary>1. Install <em>it</em></summary>
+            <p>Content.</p>
+            </details>
+            <div class="admonition note">
+            <p class="admonition-title">- Item</p>
+            <ul>
+            <li>Item</li>
+            </ul>
+            </div>
+            <div class="admonition note">
+            <p class="admonition-title">[link]: definition</p>
+            <p>Content.</p>
+            </div>
+            """,
+            True
+        )
+
     def test_callout_open(self):
         """Test callout open."""
 
@@ -293,8 +333,7 @@ class TestQuotes(util.MdCase):
             <p>Content</p>
             </div>
             <div class="admonition tip">
-            <p class="admonition-title">Tip
-            </p>
+            <p class="admonition-title">Tip</p>
             </div>
             </div>
             """,

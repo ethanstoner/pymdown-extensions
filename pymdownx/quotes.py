@@ -39,6 +39,7 @@ class QuotesProcessor(BlockProcessor):
         block = blocks.pop(0)
         alert = []
         details = ''
+        title = ''
         m = self.RE.search(block)
         if m:
             before = block[:m.start()]  # Lines before blockquote
@@ -61,8 +62,11 @@ class QuotesProcessor(BlockProcessor):
                     title = m2.group(3).strip() if m2.group(3) else ''
                     if not title:
                         title = alert[0].title()
-                    lines[index] = ''
-                    lines.insert(index, title)
+                    del lines[:index + 1]
+                    # Headers are allowed in titles, so let the parser handle them.
+                    if title.startswith('#'):
+                        lines[:0] = [title, '']
+                        title = ''
                 if alert:
                     alert[0] = alert[0].lower()
             block = '\n'.join([self.clean(l) for l in lines])
@@ -70,6 +74,10 @@ class QuotesProcessor(BlockProcessor):
         # This is a new blockquote. Create a new parent element.
         attrs = {'data-alert': ' '.join(alert), 'data-alert-collapse': details} if alert else {}
         quote = etree.SubElement(parent, 'blockquote', attrs)
+
+        # Only inline content is allowed in a title, so don't parse something like `1. Title` as a list.
+        if title:
+            etree.SubElement(quote, 'p').text = title
 
         # Recursively parse block with blockquote as parent.
         # change parser state so blockquotes embedded in lists use `p` tags
